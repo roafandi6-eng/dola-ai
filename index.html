@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ TOP UP MEMBER JPM ✨</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#6C5CE7',
+                        secondary: '#A29BFE',
+                        dark: '#2D3436',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+        .glow {
+            box-shadow: 0 0 15px rgba(108, 92, 231, 0.6);
+        }
+        .btn-order {
+            background: linear-gradient(45deg, #00b894, #00cec9);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-order:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 184, 148, 0.4);
+        }
+
+        /* === ANIMASI & EFEK === */
+
+        /* Notification */
+        .notification {
+            animation: slideDown 0.5s ease, fadeOut 0.5s ease 4.5s forwards;
+        }
+        @keyframes slideDown {
+            from { transform: translateY(-100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            to { opacity: 0; transform: translateY(-100px); }
+        }
+
+        /* Snow/Particle Effect */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0; /* Background ada di paling belakang */
+            pointer-events: none;
+        }
+
+        /* Ripple Effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Marquee Text */
+        .marquee {
+            white-space: nowrap;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+        .marquee span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 15s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+
+        /* Music Button */
+        .music-btn {
+            animation: rotate 5s linear infinite;
+        }
+        @keyframes rotate {
+            from {transform: rotate(0deg);}
+            to {transform: rotate(360deg);}
+        }
+    </style>
+</head>
+<body class="text-white min-h-screen py-8 px-4">
+
+    <!-- BACKGROUND EFEK HUJAN -->
+    <div id="particles-js"></div>
+
+    <!-- AUDIO LAGU -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://www.bensound.com/bensound-music/bensound-dance.mp3" type="audio/mpeg">
+    
+
+    <!-- NOTIFIKASI PEMBELIAN -->
+    <div id="notification-area" class="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 w-[90%] max-w-sm"></div>
+    
+    <!-- TOMBOL MUSIK -->
+    <button onclick="toggleMusic()" id="musicToggle" class="fixed top-4 right-4 z-50 bg-purple-700 p-3 rounded-full shadow-lg glow">
+        <i class="fa-solid fa-music text-white"></i>
+    </button>
+
+    <div class="container mx-auto max-w-xl relative" style="z-index: 10;">
+        
+        <!-- HEADER / SALAM -->
+        <div class="text-center mb-6 mt-14">
+            <h1 class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400 mb-2">
+                👋 Halo Kak! Selamat Datang ✨
+            </h1>
+            <p class="text-gray-300">Silakan pilih paket member yang kamu mau ya 🥰</p>
+        </div>
+
+        <!-- TEXT BERJALAN (MARQUEE) -->
+        <div class="marquee bg-red-600/80 py-2 rounded-lg mb-6 font-bold">
+            <span>⚠️  LAGI RAMAI BANGET NIH KAK! BURUAN ORDER SEBELUM KUOTA HABIS! PROSES CEPAT LANGSUNG GAS! ⚠️</span>
+        </div>
+
+        <!-- CARD DAFTAR HARGA -->
+        <div class="bg-slate-800/70 rounded-2xl p-6 backdrop-blur-sm border border-slate-700 glow mb-8">
+            <h2 class="text-xl font-bold text-center mb-6 text-purple-300">📋 DAFTAR HARGA JPM</h2>
+            
+            <div class="grid grid-cols-1 gap-4" id="price-list">
+                <!-- Harga akan diisi JS -->
+            </div>
+        </div>
+
+        <!-- CARD KEUNTUNGAN -->
+        <div class="bg-slate-800/70 rounded-2xl p-6 backdrop-blur-sm border border-slate-700 mb-6">
+            <h2 class="text-xl font-bold mb-4 text-yellow-400">🌟 KEUNTUNGAN BELI DI SINI:</h2>
+            <ul class="space-y-2 text-gray-200">
+                <li class="flex items-center"><i class="fa-solid fa-check-circle text-green-400 mr-3"></i> Proses cepat & aman ⚡</li>
+                <li class="flex items-center"><i class="fa-solid fa-check-circle text-green-400 mr-3"></i> Respon super cepat ⏱️</li>
+                <li class="flex items-center"><i class="fa-solid fa-check-circle text-green-400 mr-3"></i> Tanpa antri, langsung gas! 🏎️</li>
+                <li class="flex items-center"><i class="fa-solid fa-check-circle text-green-400 mr-3"></i> Bonus member pasti ada 🎁</li>
+            </ul>
+        </div>
+
+        <!-- TOMBOL COPY NOMOR -->
+        <div class="flex gap-2 mb-6">
+            <button onclick="copyNumber()" class="w-full py-3 bg-slate-700 hover:bg-slate-600 rounded-xl font-bold transition">
+                <i class="fa-solid fa-copy mr-2"></i> Salin Nomor WA
+            </button>
+            <a href="https://wa.me/639752925414" target="_blank" class="w-full py-3 bg-green-600 hover:bg-green-700 rounded-xl font-bold text-center transition">
+                <i class="fa-brands fa-whatsapp mr-2"></i> Chat Admin
+            </a>
+        </div>
+
+        <footer class="text-center mt-10 text-gray-400 text-sm">
+            <p>🛒 Powered by Auto Order System</p>
+        </footer>
+
+    </div>
+
+    <!-- SCRIPT PARTICLES JS -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <script>
+        const phoneNumber = "639752925414";
+        const packages = [
+            { price: "5K", member: "50 Member" },
+            { price: "6K", member: "60 Member" },
+            { price: "7K", member: "70 Member" },
+            { price: "8K", member: "80 Member" },
+            { price: "9K", member: "90 Member" },
+            { price: "10K", member: "100 Member" },
+            { price: "15K", member: "150 Member" },
+            { price: "20K", member: "200 Member" },
+            { price: "25K", member: "250 Member" },
+            { price: "30K", member: "300 Member" },
+            { price: "35K", member: "350 Member" },
+            { price: "40K", member: "400 Member" },
+            { price: "45K", member: "450 Member" },
+            { price: "50K", member: "513 Member ⭐", special: true },
+            { price: "100K", member: "FULL MEMBER 💯", special: true },
+        ];
+
+        const randomNames = [
+            "Aditya", "Sari", "Budi", "Dewi", "Eko", "Fitri", "Gilang", "Hani", "Irwan", "Julia",
+            "Kevin", "Lina", "Maman", "Nina", "Opik", "Putri", "Rian", "Siti", "Tono", "Uci"
+        ];
+
+        const priceListEl = document.getElementById('price-list');
+        const notifAreaEl = document.getElementById('notification-area');
+        const music = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicToggle');
+
+        // === INIT PARTICLES BACKGROUND ===
+        particlesJS('particles-js', {
+            "particles": {
+                "number": { "value": 80 },
+                "color": { "value": "#ffffff" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.5 },
+                "size": { "value": 3 },
+                "line_linked": { "enable": true, "distance": 150, "color": "#8080ff", "opacity": 0.4, "width": 1 },
+                "move": { "enable": true, "speed": 2 }
+            }
+        });
+
+        // === RENDER LIST HARGA ===
+        packages.forEach(pkg => {
+            const buttonClass = pkg.special 
+                ? 'bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600' 
+                : 'bg-gradient-to-r from-primary to-secondary hover:from-purple-700 hover:to-blue-600';
+
+            const div = document.createElement('div');
+            div.className = `flex justify-between items-center p-3 rounded-xl ${pkg.special ? 'border border-yellow-400' : 'border border-slate-600'} bg-slate-700/50`;
+            div.innerHTML = `
+                <span class="font-semibold">${pkg.price} = ${pkg.member}</span>
+                <button onclick="orderNow('${pkg.price}', '${pkg.member}')" class="btn-order text-white font-bold py-2 px-4 rounded-lg text-sm ripple-btn">
+                    🖱️ KLIK
+                </button>
+            `;
+            priceListEl.appendChild(div);
+        });
+
+        // === FUNCTION ORDER ===
+        function orderNow(harga, member) {
+            const message = `Halo Kak! 👋 Saya mau order\n📦 Paket: ${harga} = ${member}\n\nTolong diproses ya Kak, makasih 🙏✨`;
+            const waLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(waLink, '_blank');
+        }
+
+        // === FAKE NOTIFICATION ===
+        function showNotification() {
+            const name = randomNames[Math.floor(Math.random() * randomNames.length)];
+            const paket = packages[Math.floor(Math.random() * packages.length)];
+            
+            const notifEl = document.createElement('div');
+            notifEl.className = 'notification bg-green-600 text-white p-3 rounded-lg shadow-lg mb-2 flex items-center';
+            notifEl.innerHTML = `
+                <i class="fa-solid fa-circle-check text-xl mr-3"></i>
+                <div class="flex-1">
+                    <p class="font-bold text-sm">${name} Baru Saja Order ✅</p>
+                    <p class="text-xs opacity-90">Paket ${paket.price} = ${paket.member}</p>
+                </div>
+            `;
+            
+            notifAreaEl.appendChild(notifEl);
+            setTimeout(() => { notifEl.remove(); }, 5000);
+        }
+        setInterval(showNotification, Math.random() * 3000 + 5000);
+        setTimeout(showNotification, 1500);
+
+        // === FITUR TAMBAHAN ===
+
+        // Copy Nomor
+        function copyNumber() {
+            navigator.clipboard.writeText("+63 975-292-5414");
+            alert("✅ Nomor WA berhasil disalin!");
+        }
+
+        // Music Toggle
+        function toggleMusic() {
+            if(music.paused){
+                music.play();
+                musicBtn.classList.add('music-btn');
+            } else {
+                music.pause();
+                musicBtn.classList.remove('music-btn');
+            }
+        }
+        // Auto Play Music
+        window.addEventListener('load', () => {
+            music.play().catch(()=>{});
+            musicBtn.classList.add('music-btn');
+        });
+
+        // Ripple Effect Click
+        document.addEventListener('click', function (e) {
+            const target = e.target.closest('.ripple-btn, .btn-order');
+            if (!target) return;
+
+            const ripple = document.createElement('span');
+            ripple.classList.add('ripple');
+
+            const rect = target.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+
+            target.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        });
+
+    </script>
+</body>
+</html>
